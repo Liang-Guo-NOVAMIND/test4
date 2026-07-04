@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #faf8ef;
+    color: #776e65;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    touch-action: none;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 16px;
+    position: relative;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #776e65;
+}
+
+.score-container {
+    display: flex;
+    gap: 8px;
+}
+
+.score-box {
+    background: #bbada0;
+    border-radius: 6px;
+    padding: 6px 16px;
+    text-align: center;
+    min-width: 70px;
+}
+
+.score-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #eee4da;
+}
+
+.score-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.btn {
+    background: #8f7a66;
+    color: #f9f6f2;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn:hover {
+    background: #9f8b77;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.grid-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.grid-background {
+    position: absolute;
+    inset: 0;
+    background: #bbada0;
+    border-radius: 8px;
+    padding: 2%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2%;
+}
+
+.grid-cell {
+    background: rgba(238, 228, 218, 0.35);
+    border-radius: 6px;
+}
+
+.tile-container {
+    position: absolute;
+    inset: 0;
+    padding: 2%;
+}
+
+.tile {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: top 0.12s ease, left 0.12s ease;
+    z-index: 1;
+}
+
+.tile-new {
+    animation: appear 0.2s ease;
+}
+
+.tile-merged {
+    animation: pop 0.2s ease;
+    z-index: 2;
+}
+
+@keyframes appear {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.tile-2 { background: #eee4da; color: #776e65; }
+.tile-4 { background: #ede0c8; color: #776e65; }
+.tile-8 { background: #f2b179; color: #f9f6f2; }
+.tile-16 { background: #f59563; color: #f9f6f2; }
+.tile-32 { background: #f67c5f; color: #f9f6f2; }
+.tile-64 { background: #f65e3b; color: #f9f6f2; }
+.tile-128 { background: #edcf72; color: #f9f6f2; font-size: inherit; }
+.tile-256 { background: #edcc61; color: #f9f6f2; font-size: inherit; }
+.tile-512 { background: #edc850; color: #f9f6f2; font-size: inherit; }
+.tile-1024 { background: #edc53f; color: #f9f6f2; }
+.tile-2048 { background: #edc22e; color: #f9f6f2; }
+.tile-super { background: #3c3a32; color: #f9f6f2; }
+
+.game-message {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(238, 228, 218, 0.73);
+    z-index: 100;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    gap: 16px;
+}
+
+.game-message.active {
+    display: flex;
+}
+
+.game-message p {
+    font-size: 36px;
+    font-weight: 700;
+    color: #776e65;
+}
+
+.instructions {
+    margin-top: 16px;
+    font-size: 14px;
+    text-align: center;
+    color: #776e65;
+    opacity: 0.7;
+}
+
+@media (max-width: 520px) {
+    .container {
+        padding: 10px;
+    }
+    .title {
+        font-size: 36px;
+    }
+    .score-box {
+        padding: 4px 10px;
+        min-width: 56px;
+    }
+    .score-value {
+        font-size: 16px;
+    }
+    .game-message p {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 360px) {
+    .title {
+        font-size: 28px;
+    }
+    .score-box {
+        padding: 4px 8px;
+        min-width: 50px;
+    }
+    .score-label {
+        font-size: 9px;
+    }
+    .score-value {
+        font-size: 14px;
+    }
+}
